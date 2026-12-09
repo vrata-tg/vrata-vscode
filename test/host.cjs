@@ -1,11 +1,11 @@
 const assert = require("node:assert/strict");
 const http = require("node:http");
 const vscode = require("vscode");
-const { publisher, name } = require("../package.json");
 exports.run = async () => {
   if (process.env.VRATA_HOST_VERSION) {
     assert.equal(vscode.version, process.env.VRATA_HOST_VERSION);
   }
+  const { publisher, name } = require("../package.json");
   const extension = vscode.extensions.getExtension(`${publisher}.${name}`);
   assert.ok(extension, "Install the VSIX first");
   await extension.activate();
