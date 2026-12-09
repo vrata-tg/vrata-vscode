@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const http = require("node:http");
 const vscode = require("vscode");
+const { publisher, name } = require("../package.json");
 exports.run = async () => {
   if (process.env.VRATA_HOST_VERSION) {
     assert.equal(vscode.version, process.env.VRATA_HOST_VERSION);
